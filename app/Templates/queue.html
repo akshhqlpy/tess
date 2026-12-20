@@ -1,0 +1,109 @@
+
+{% extends "base.html" %}
+{% block title %}Smart Queues | Ticket.AI{% endblock %}
+
+{% block content %}
+<section class="workspace">
+    <div class="workspace-top">
+        <div>
+            <span class="section-tag">WORKSPACE / SMART QUEUES</span>
+            <h1>Command Centre</h1>
+            <p>Every ticket organised. Every priority in focus.</p>
+        </div>
+        <span class="live-label"><span></span> DEMO WORKSPACE</span>
+    </div>
+
+    <div class="queue-stats">
+        <div class="queue-stat-card">
+            <span class="stat-symbol blue-symbol">▤</span>
+            <small>TOTAL TICKETS</small>
+            <strong>{{ tickets|length }}</strong>
+            <span>Across all queues</span>
+        </div>
+        <div class="queue-stat-card">
+            <span class="stat-symbol red-symbol">↑</span>
+            <small>HIGH PRIORITY</small>
+            <strong>{{ tickets|selectattr('priority', 'equalto', 'High')|list|length }}</strong>
+            <span>Needs attention</span>
+        </div>
+        <div class="queue-stat-card">
+            <span class="stat-symbol orange-symbol">◷</span>
+            <small>IN PROGRESS</small>
+            <strong>{{ tickets|selectattr('status', 'equalto', 'In Progress')|list|length }}</strong>
+            <span>Being handled</span>
+        </div>
+        <div class="queue-stat-card">
+            <span class="stat-symbol green-symbol">✓</span>
+            <small>RESOLVED</small>
+            <strong>{{ tickets|selectattr('status', 'equalto', 'Resolved')|list|length }}</strong>
+            <span>Completed</span>
+        </div>
+    </div>
+
+    <div class="queue-heading">
+        <div>
+            <span class="section-tag">TICKET WORKFLOW</span>
+            <h2>Smart Ticket Pipeline</h2>
+        </div>
+        <span class="queue-view-label">KANBAN VIEW</span>
+    </div>
+
+    <div class="queue-controls">
+        <input type="search" id="queueSearch" placeholder="Search ticket ID or title...">
+        <select id="priorityFilter">
+            <option value="all">All priorities</option>
+            <option value="high">High priority</option>
+            <option value="medium">Medium priority</option>
+            <option value="low">Low priority</option>
+        </select>
+        <select id="departmentFilter">
+            <option value="all">All departments</option>
+            <option value="it support">IT Support</option>
+            <option value="finance">Finance</option>
+            <option value="customer care">Customer Care</option>
+        </select>
+    </div>
+
+    <div class="kanban-board">
+        {% for status in ["New", "In Progress", "AI Review", "Resolved"] %}
+        <div class="kanban-column">
+            <div class="kanban-title">
+                <h3>{{ status }}</h3>
+                <span class="column-count">
+                    {{ tickets|selectattr('status', 'equalto', status)|list|length }}
+                </span>
+            </div>
+
+            {% for ticket in tickets if ticket.status == status %}
+            <article class="kanban-card"
+                     data-priority="{{ ticket.priority|lower }}"
+                     data-department="{{ ticket.department|lower }}">
+                <div class="kanban-card-top">
+                    <span>{{ ticket.id }}</span>
+                    <span class="priority-pill priority-{{ ticket.priority|lower }}">
+                        {{ ticket.priority }}
+                    </span>
+                </div>
+                <h4>{{ ticket.title }}</h4>
+                <p>{{ ticket.description }}</p>
+                <div class="kanban-card-footer">
+                    <span>{{ ticket.department }}</span>
+                    <a href="/ticket-panel?id={{ ticket.id }}">Open →</a>
+                </div>
+            </article>
+            {% else %}
+            <p class="empty-column">No tickets here.</p>
+            {% endfor %}
+        </div>
+        {% endfor %}
+    </div>
+
+    <div id="noQueueResults" class="empty-results" hidden>
+        No tickets match your filters.
+    </div>
+
+    <div class="queue-note">
+        ✦ AI-assisted classification can help route tickets to the right teams.
+    </div>
+</section>
+{% endblock %}
