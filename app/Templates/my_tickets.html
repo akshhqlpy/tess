@@ -1,0 +1,63 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="customer-layout">
+
+    <aside class="customer-sidebar">
+        <h2>✦ TICKET.AI</h2>
+        <p class="sidebar-label">CUSTOMER MENU</p>
+
+        <a href="{{ url_for('customer_dashboard') }}">▦ Dashboard</a>
+        <a href="{{ url_for('raise_ticket') }}">＋ Raise a Ticket</a>
+        <a href="{{ url_for('my_tickets') }}" class="active">▤ My Tickets</a>
+        <a href="{{ url_for('logout') }}">↪ Logout</a>
+    </aside>
+
+    <main class="customer-main">
+
+        <h1>My Tickets</h1>
+        <p>Track all your submitted support requests.</p>
+
+        <div class="recent-tickets">
+
+            {% for ticket in tickets %}
+
+            <div class="customer-ticket">
+
+                <div>
+                    <h3>{{ ticket.title }}</h3>
+                    <p>Ticket ID: {{ ticket.id }}</p>
+                    <p>Category: {{ ticket.category }}</p>
+                    <p>{{ ticket.description }}</p>
+                    <p>Submitted: {{ ticket.created_at }}</p>
+                </div>
+
+                <span class="status-badge">
+                    {{ ticket.status }}
+                </span>
+
+            </div>
+
+            {% else %}
+
+            <div class="empty-state">
+                <h3>No tickets yet!</h3>
+                <p>Your submitted tickets will appear here.</p>
+
+                <a href="{{ url_for('raise_ticket') }}"
+                   class="primary-btn">
+                    Raise Your First Ticket
+                </a>
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </main>
+
+</div>
+
+{% endblock %}
