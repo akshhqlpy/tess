@@ -1,0 +1,18 @@
+
+{% extends "base.html" %}
+{% block content %}
+<h1>Submit an Idea</h1>
+<p>Share your suggestions with the team.</p>
+
+<div class="ticket-box">
+    <form>
+        <label>Idea Title</label>
+        <input type="text" placeholder="Enter idea title" required>
+
+        <label>Idea Description</label>
+        <textarea placeholder="Describe your idea" rows="5" required></textarea>
+
+        <button type="submit" class="primary-btn">Submit Idea</button>
+    </form>
+</div>
+{% endblock %}
