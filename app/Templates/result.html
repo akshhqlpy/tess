@@ -1,0 +1,23 @@
+
+{% extends "base.html" %}
+{% block content %}
+<h1>Analysis Result</h1>
+
+<div class="ticket-box">
+    <h2>AI Ticket Verdict</h2>
+
+    <p><b>Category:</b> {{ verdict.category }}</p>
+    <p><b>Queue:</b> {{ verdict.queue }}</p>
+    <p><b>Duplicate:</b> {{ verdict.duplicate }}</p>
+    <p><b>Urgency:</b> {{ verdict.urgency }}</p>
+    <p><b>Confidence:</b> {{ verdict.confidence }}</p>
+    <p><b>Reason:</b> {{ verdict.reason }}</p>
+
+    <h3>Questions</h3>
+    {% for question in verdict.questions %}
+        <p>{{ question }}</p>
+    {% else %}
+        <p>No additional questions.</p>
+    {% endfor %}
+</div>
+{% endblock %}

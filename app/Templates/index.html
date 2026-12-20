@@ -1,0 +1,102 @@
+
+{% extends "base.html" %}
+{% block title %}Ticket.AI | Smart Support{% endblock %}
+
+{% block content %}
+<section class="hero-section">
+    <div class="hero-content">
+        <span class="hero-tag">✦ AI-POWERED TICKET MANAGEMENT</span>
+        <h1>Support,<br><span>Simplified.</span></h1>
+        <p>
+            Manage support tickets smarter. Let AI analyse,
+            organise and prioritise tickets while your team
+            focuses on what matters.
+        </p>
+
+        <div class="hero-buttons">
+            {% if session.get('user_id') %}
+                <a href="/dashboard" class="primary-btn">Open Dashboard →</a>
+            {% else %}
+                <a href="/signup" class="primary-btn">Get Started →</a>
+            {% endif %}
+            <a href="/ticket-panel" class="secondary-btn">Explore Ticket Panel</a>
+        </div>
+
+        <div class="hero-note">
+            <span class="status-dot"></span>
+            Smarter ticket management starts here.
+        </div>
+    </div>
+
+    <div class="hero-visual">
+        <div class="main-card">
+            <div class="visual-header">
+                <span>AI Ticket Analysis</span>
+                <span class="ai-badge">AI ACTIVE</span>
+            </div>
+            <div class="ticket-number">#TKT-1024</div>
+            <h3>Unable to access account</h3>
+            <div class="ticket-info">
+                <div><small>Category</small><strong>Technical</strong></div>
+                <div><small>Priority</small><strong class="high-priority">High</strong></div>
+            </div>
+            <div class="analysis-line"></div>
+            <div class="analysis-result">
+                <span class="success-icon">✓</span>
+                <div>
+                    <strong>Analysis Complete</strong>
+                    <small>Ticket successfully classified</small>
+                </div>
+            </div>
+        </div>
+        <div class="floating-card">
+            <span class="floating-icon">✦</span>
+            <div><strong>Smart Classification</strong><small>AI-powered insights</small></div>
+        </div>
+    </div>
+</section>
+
+<section class="features-section">
+    <div class="section-heading">
+        <span class="section-tag">WHAT WE OFFER</span>
+        <h2>Everything your support team needs.</h2>
+        <p>One platform. Smarter decisions. Better support.</p>
+    </div>
+
+    <div class="feature-grid">
+        <a href="/ticket-panel" class="feature-card">
+            <div class="feature-icon blue-icon">✦</div>
+            <h3>Ticket Analysis</h3>
+            <p>Analyse incoming tickets and identify category, urgency and priority.</p>
+            <span class="feature-link">Explore feature →</span>
+        </a>
+        <a href="/queue" class="feature-card">
+            <div class="feature-icon purple-icon">▤</div>
+            <h3>Smart Queues</h3>
+            <p>Organise tickets into relevant queues for efficient handling.</p>
+            <span class="feature-link">Explore feature →</span>
+        </a>
+        <a href="/ticket-panel" class="feature-card">
+            <div class="feature-icon green-icon">✓</div>
+            <h3>Human Review</h3>
+            <p>Review AI-generated suggestions and keep humans in control.</p>
+            <span class="feature-link">Explore feature →</span>
+        </a>
+        <a href="/dashboard" class="feature-card">
+            <div class="feature-icon orange-icon">↗</div>
+            <h3>Ticket Insights</h3>
+            <p>Get a clearer view of ticket status, workload and activity.</p>
+            <span class="feature-link">Explore feature →</span>
+        </a>
+    </div>
+</section>
+
+<section class="bottom-cta">
+    <div>
+        <span class="section-tag">READY TO GET STARTED?</span>
+        <h2>Make support smarter with Ticket.AI.</h2>
+        <p>Bring intelligence and organisation to your ticket workflow.</p>
+    </div>
+    <a href="/signup" class="primary-btn">Create Your Account →</a>
+</section>
+{% endblock %}

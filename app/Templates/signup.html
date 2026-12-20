@@ -1,0 +1,52 @@
+
+{% extends "base.html" %}
+{% block title %}Create Account | Ticket.AI{% endblock %}
+
+{% block content %}
+<section class="auth-section signup-section">
+    <div class="auth-intro">
+        <span class="section-tag">JOIN TICKET.AI</span>
+        <h1>Make support<br><span>smarter.</span></h1>
+        <p>Create your workspace and bring intelligent ticket management to your team.</p>
+        <div class="auth-benefits">
+            <p>✓ Organised ticket workflows</p>
+            <p>✓ AI-assisted classification</p>
+            <p>✓ One clear support workspace</p>
+        </div>
+    </div>
+
+    <div class="auth-card">
+        <div class="auth-logo">T</div>
+        <h2>Create your account</h2>
+        <p class="auth-subtitle">Enter your details to get started.</p>
+
+        {% if error %}
+            <div class="login-error">{{ error }}</div>
+        {% endif %}
+
+        <form method="POST" action="/signup" class="auth-form">
+            <label for="name">Full name</label>
+            <input type="text" id="name" name="name"
+                   placeholder="Your name" required>
+
+            <label for="email">Email address</label>
+            <input type="email" id="email" name="email"
+                   placeholder="you@example.com" required>
+
+            <label for="password">Password</label>
+            <div class="password-wrapper">
+                <input type="password" id="password" name="password"
+                       placeholder="At least 8 characters" minlength="8" required>
+                <button type="button" class="show-password"
+                        onclick="togglePassword()">Show</button>
+            </div>
+
+            <button type="submit" class="login-submit">Create Account →</button>
+        </form>
+
+        <p class="signup-text">
+            Already registered? <a href="/login">Sign in</a>
+        </p>
+    </div>
+</section>
+{% endblock %}

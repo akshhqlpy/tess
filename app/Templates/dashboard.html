@@ -1,0 +1,253 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="customer-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="customer-sidebar">
+
+        <div class="brand">
+            <h2>✦ TICKET.AI</h2>
+            <p>SUPPORT PORTAL</p>
+        </div>
+
+        <p class="sidebar-label">MAIN MENU</p>
+
+        <nav>
+            <a href="{{ url_for('customer_dashboard') }}" class="active">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="{{ url_for('raise_ticket') }}">
+                <span>＋</span> Raise a Ticket
+            </a>
+
+            <a href="{{ url_for('my_tickets') }}">
+                <span>▤</span> My Tickets
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="profile-mini">
+                <div class="avatar">
+                    {{ session.get('user_name', 'C')[0]|upper }}
+                </div>
+                <div>
+                    <strong>{{ session.get('user_name', 'Customer') }}</strong>
+                    <small>Customer Account</small>
+                </div>
+            </div>
+
+            <a href="{{ url_for('logout') }}" class="logout-link">
+                ↪ Logout
+            </a>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="customer-main">
+
+        <!-- TOP BAR -->
+        <header class="customer-topbar">
+            <div>
+                <p class="breadcrumb">Customer Portal / Dashboard</p>
+            </div>
+
+            <div class="topbar-right">
+                <span class="online-dot"></span>
+                <span>Online</span>
+            </div>
+        </header>
+
+
+        <!-- WELCOME SECTION -->
+        <section class="welcome-section">
+
+            <div>
+                <p class="welcome-label">YOUR SUPPORT SPACE</p>
+
+                <h1>
+                    Welcome back,
+                    {{ session.get('user_name', 'Customer') }}!
+                    👋
+                </h1>
+
+                <p>
+                    Manage your support requests and stay updated
+                    on their progress.
+                </p>
+            </div>
+
+            <a href="{{ url_for('raise_ticket') }}" class="new-ticket-btn">
+                ＋ Create New Ticket
+            </a>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+        <section class="customer-stats">
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Total Tickets</span>
+                    <div class="stat-icon blue">▤</div>
+                </div>
+
+                <h2>{{ total_tickets }}</h2>
+                <p>All your submitted requests</p>
+            </div>
+
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Pending Tickets</span>
+                    <div class="stat-icon orange">◷</div>
+                </div>
+
+                <h2>{{ pending_tickets }}</h2>
+                <p>Awaiting resolution</p>
+            </div>
+
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Resolved Tickets</span>
+                    <div class="stat-icon green">✓</div>
+                </div>
+
+                <h2>{{ resolved_tickets }}</h2>
+                <p>Successfully completed</p>
+            </div>
+
+        </section>
+
+
+        <!-- RECENT TICKETS -->
+        <section class="recent-tickets">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Recent Tickets</h2>
+                    <p>Track your latest support requests.</p>
+                </div>
+
+                <a href="{{ url_for('my_tickets') }}">
+                    View All →
+                </a>
+            </div>
+
+
+            <div class="ticket-table-wrapper">
+
+                <table class="customer-table">
+
+                    <thead>
+                        <tr>
+                            <th>Ticket Details</th>
+                            <th>Category</th>
+                            <th>Date Submitted</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for ticket in recent_tickets %}
+
+                        <tr>
+
+                            <td>
+                                <strong>{{ ticket.title }}</strong>
+                                <small>#{{ ticket.id }}</small>
+                            </td>
+
+                            <td>{{ ticket.category }}</td>
+
+                            <td>{{ ticket.created_at }}</td>
+
+                            <td>
+                                {% if ticket.status == "Resolved" %}
+                                    <span class="ticket-status resolved">
+                                        ● Resolved
+                                    </span>
+
+                                {% elif ticket.status == "In Progress" %}
+                                    <span class="ticket-status progress">
+                                        ● In Progress
+                                    </span>
+
+                                {% elif ticket.status == "AI Review" %}
+                                    <span class="ticket-status review">
+                                        ● AI Review
+                                    </span>
+
+                                {% else %}
+                                    <span class="ticket-status pending">
+                                        ● New
+                                    </span>
+                                {% endif %}
+                            </td>
+
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="4" class="empty-message">
+                                <div class="empty-icon">🎫</div>
+                                <strong>No tickets yet!</strong>
+                                <p>You haven't submitted any support requests.</p>
+
+                                <a href="{{ url_for('raise_ticket') }}"
+                                   class="new-ticket-btn">
+                                    Create Your First Ticket
+                                </a>
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- HELP CARD -->
+        <section class="help-card">
+
+            <div class="help-icon">✦</div>
+
+            <div>
+                <h3>Need assistance?</h3>
+                <p>
+                    Having a problem? Submit a ticket and
+                    our support team will help you.
+                </p>
+            </div>
+
+            <a href="{{ url_for('raise_ticket') }}">
+                Get Support →
+            </a>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="customer-footer">
+            © 2026 TICKET.AI · Smart Ticket Management System
+        </footer>
+
+    </main>
+
+</div>
+
+{% endblock %}

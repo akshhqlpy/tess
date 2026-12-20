@@ -1,0 +1,65 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+<div class="customer-layout">
+
+    <aside class="customer-sidebar">
+        <h2>🎫 TICKET.AI</h2>
+        <p class="sidebar-label">CUSTOMER MENU</p>
+
+        <a href="{{ url_for('customer_dashboard') }}" class="active">▦ Dashboard</a>
+        <a href="{{ url_for('raise_ticket') }}">＋ Raise a Ticket</a>
+        <a href="{{ url_for('my_tickets') }}">▤ My Tickets</a>
+        <a href="{{ url_for('logout') }}">↪ Logout</a>
+    </aside>
+
+    <main class="customer-main">
+        <div class="customer-heading">
+            <div>
+                <h1>Hello, {{ session.get('name', 'Customer') }}! 👋</h1>
+                <p>Welcome to your support dashboard.</p>
+            </div>
+            <span class="customer-tag">Customer Portal</span>
+        </div>
+
+        <div class="customer-stats">
+            <div class="stat-card">
+                <p>Total Tickets</p>
+                <h2>{{ total_tickets }}</h2>
+            </div>
+            <div class="stat-card">
+                <p>Pending</p>
+                <h2>{{ pending_tickets }}</h2>
+            </div>
+            <div class="stat-card">
+                <p>Resolved</p>
+                <h2>{{ resolved_tickets }}</h2>
+            </div>
+        </div>
+
+        <section class="recent-tickets">
+            <div class="section-heading">
+                <h2>Recent Tickets</h2>
+                <a href="{{ url_for('my_tickets') }}">View all →</a>
+            </div>
+
+            {% for ticket in recent_tickets %}
+            <div class="customer-ticket">
+                <div>
+                    <h3>{{ ticket.title }}</h3>
+                    <p>Ticket #{{ ticket.id }}</p>
+                </div>
+                <span class="status-badge">{{ ticket.status }}</span>
+            </div>
+            {% else %}
+            <div class="empty-state">
+                <h3>No tickets yet!</h3>
+                <p>Raise your first support ticket to get started.</p>
+                <a class="primary-btn" href="{{ url_for('raise_ticket') }}">＋ Raise a Ticket</a>
+            </div>
+            {% endfor %}
+        </section>
+    </main>
+</div>
+{% endblock %}

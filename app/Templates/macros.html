@@ -1,0 +1,21 @@
+
+{% macro status_badge(status) %}
+    {% if status == "urgent" %}
+        <span class="badge urgent">Urgent</span>
+    {% elif status == "normal" %}
+        <span class="badge normal">Normal</span>
+    {% elif status == "low" %}
+        <span class="badge low">Low</span>
+    {% else %}
+        <span class="badge medium">{{ status }}</span>
+    {% endif %}
+{% endmacro %}
+
+{% macro ticket_card(ticket) %}
+<div class="ticket-box">
+    <h3>{{ ticket.id }}</h3>
+    <p>{{ ticket.category }}</p>
+    <p>{{ ticket.queue }}</p>
+    {{ status_badge(ticket.urgency) }}
+</div>
+{% endmacro %}
