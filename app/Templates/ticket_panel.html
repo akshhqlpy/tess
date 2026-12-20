@@ -1,0 +1,118 @@
+
+{% extends "base.html" %}
+{% block title %}Ticket Intelligence | Ticket.AI{% endblock %}
+
+{% block content %}
+<section class="workspace">
+    <div class="workspace-top">
+        <div>
+            <span class="section-tag">AI WORKSPACE / TICKET ANALYSIS</span>
+            <h1>Ticket Intelligence</h1>
+            <p>Understand every ticket. Make smarter support decisions.</p>
+        </div>
+        <span class="live-label"><span></span> DEMO ANALYSIS</span>
+    </div>
+
+    <div class="ticket-toolbar">
+        <div>
+            <small>SELECTED TICKET</small>
+            <h2>#{{ ticket.id }}</h2>
+        </div>
+        <span class="priority-pill priority-{{ ticket.priority|lower }}">
+            {{ ticket.priority }} PRIORITY
+        </span>
+    </div>
+
+    <div class="ticket-layout">
+        <div class="ticket-main">
+
+            <article class="workspace-card">
+                <div class="card-heading">
+                    <div>
+                        <span class="section-tag">01 / CUSTOMER REQUEST</span>
+                        <h2>{{ ticket.title }}</h2>
+                    </div>
+                    <span class="ticket-status">{{ ticket.status }}</span>
+                </div>
+                <p class="ticket-message">{{ ticket.description }}</p>
+                <div class="customer-details">
+                    <div><small>TICKET ID</small><strong>{{ ticket.id }}</strong></div>
+                    <div><small>DEPARTMENT</small><strong>{{ ticket.department }}</strong></div>
+                    <div><small>CATEGORY</small><strong>{{ ticket.category }}</strong></div>
+                </div>
+            </article>
+
+            <article class="workspace-card">
+                <span class="section-tag">02 / AI CLASSIFICATION</span>
+                <h2>Here's what AI discovered</h2>
+
+                <div class="analysis-grid">
+                    <div class="analysis-tile">
+                        <small>CATEGORY</small>
+                        <strong>{{ ticket.category }}</strong>
+                        <span>Suggested classification</span>
+                    </div>
+                    <div class="analysis-tile">
+                        <small>ASSIGNED QUEUE</small>
+                        <strong>{{ ticket.department }}</strong>
+                        <span>Suggested department</span>
+                    </div>
+                    <div class="analysis-tile">
+                        <small>URGENCY</small>
+                        <strong>{{ ticket.priority }}</strong>
+                        <span>Sample priority</span>
+                    </div>
+                    <div class="analysis-tile">
+                        <small>DUPLICATE CHECK</small>
+                        <strong class="green-text">Not checked</strong>
+                        <span>Requires AI integration</span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="workspace-card">
+                <span class="section-tag">03 / REASONING</span>
+                <h2>Ticket summary</h2>
+                <div class="reasoning-box">
+                    <div class="reasoning-icon">✦</div>
+                    <div>
+                        <strong>Suggested classification</strong>
+                        <p>{{ ticket.description }} This ticket has been placed in the {{ ticket.department }} queue with {{ ticket.priority|lower }} priority in this demonstration.</p>
+                    </div>
+                </div>
+            </article>
+        </div>
+
+        <aside class="ticket-sidebar">
+            <article class="workspace-card confidence-card">
+                <span class="section-tag">DEMO CONFIDENCE</span>
+                <div class="confidence-number">{{ ticket.confidence }}<small>%</small></div>
+                <div class="confidence-track">
+                    <div class="confidence-fill" style="width: {{ ticket.confidence }}%"></div>
+                </div>
+                <p>Example score for the demonstration. Not an actual AI prediction.</p>
+            </article>
+
+            <article class="workspace-card">
+                <span class="section-tag">04 / HUMAN REVIEW</span>
+                <h3>Update ticket status</h3>
+                <form method="POST" action="/update-ticket/{{ ticket.id }}" class="status-form">
+                    <select name="status">
+                        <option {% if ticket.status == "New" %}selected{% endif %}>New</option>
+                        <option {% if ticket.status == "In Progress" %}selected{% endif %}>In Progress</option>
+                        <option {% if ticket.status == "AI Review" %}selected{% endif %}>AI Review</option>
+                        <option {% if ticket.status == "Resolved" %}selected{% endif %}>Resolved</option>
+                    </select>
+                    <button type="submit" class="login-submit">Save Status</button>
+                </form>
+            </article>
+
+            <article class="review-card">
+                <span class="review-icon">◎</span>
+                <h3>Human in control</h3>
+                <p>Review ticket information before taking action.</p>
+            </article>
+        </aside>
+    </div>
+</section>
+{% endblock %}
