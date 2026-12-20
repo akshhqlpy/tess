@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Ticket.AI{% endblock %}</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script>
+        (function () {
+            const theme = localStorage.getItem("ticketTheme") || "light";
+            document.documentElement.setAttribute("data-theme", theme);
+        })();
+    </script>
+</head>
+
+<body>
+
+<header class="main-navbar">
+    <a href="/" class="brand">
+        <span class="brand-icon">T</span>
+        <span>Ticket<span class="brand-highlight">.AI</span></span>
+    </a>
+
+    <nav class="nav-links">
+        <a href="/">Home</a>
+        {% if session.get('user_id') %}
+            <a href="/dashboard">Dashboard</a>
+            <a href="/ticket-panel">Ticket Panel</a>
+            <a href="/queue">Smart Queues</a>
+        {% endif %}
+    </nav>
+
+    <div class="nav-actions">
+        <button id="themeToggle" class="theme-button"
+                type="button" aria-label="Toggle dark mode">
+            <span id="themeIcon">☾</span>
+        </button>
+
+        {% if session.get('user_id') %}
+            <span class="nav-user">{{ session.get('user_name') }}</span>
+            <a href="/logout" class="nav-cta">Logout</a>
+        {% else %}
+            <a href="/login" class="login-link">Login</a>
+            <a href="/signup" class="nav-cta">Get Started →</a>
+        {% endif %}
+    </div>
+</header>
+
+<main class="page-container">
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for message in messages %}
+                <div class="flash-message">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+</main>
+
+<footer class="main-footer">
+    <div class="footer-brand">
+        <span class="brand-icon">T</span>
+        <strong>Ticket.AI</strong>
+    </div>
+    <p>Smarter support. Simplified workflows.</p>
+    <span class="copyright">© 2026 Ticket.AI</span>
+</footer>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
