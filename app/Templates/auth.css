@@ -1,0 +1,167 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #071426, #142c4d);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.login-container {
+    width: 100%;
+    max-width: 430px;
+}
+
+.login-card {
+    background: #ffffff;
+    padding: 40px 35px;
+    border-radius: 18px;
+    box-shadow: 0 15px 50px rgba(0,0,0,0.3);
+}
+
+.logo {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.logo h1 {
+    color: #142c4d;
+    font-size: 28px;
+    letter-spacing: 2px;
+}
+
+.logo h1 span {
+    color: #3979d4;
+}
+
+.logo p {
+    color: #777;
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+.login-card h2 {
+    text-align: center;
+    font-size: 26px;
+    color: #172b46;
+}
+
+.subtitle {
+    text-align: center;
+    color: #888;
+    margin: 10px 0 25px;
+}
+
+.social-btn {
+    width: 100%;
+    height: 48px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: #222;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 13px;
+    transition: 0.2s;
+}
+
+.social-btn:hover {
+    background: #f5f7fa;
+}
+
+.google-btn img {
+    width: 20px;
+}
+
+.apple-btn {
+    background: #000;
+    color: white;
+    border-color: #000;
+}
+
+.apple-btn:hover {
+    background: #222;
+}
+
+.apple-icon {
+    font-size: 22px;
+}
+
+.separator {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 25px 0;
+    color: #999;
+    font-size: 12px;
+}
+
+.separator::before,
+.separator::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #ddd;
+}
+
+form label {
+    display: block;
+    font-size: 13px;
+    margin: 14px 0 7px;
+    color: #333;
+}
+
+form input {
+    width: 100%;
+    height: 45px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    padding: 0 12px;
+    outline: none;
+}
+
+form input:focus {
+    border-color: #3979d4;
+}
+
+.login-btn {
+    width: 100%;
+    height: 47px;
+    margin-top: 22px;
+    border: none;
+    border-radius: 7px;
+    background: #2456a6;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.login-btn:hover {
+    background: #173e80;
+}
+
+.signup-text {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 13px;
+    color: #777;
+}
+
+.signup-text a {
+    color: #2456a6;
+    text-decoration: none;
+    font-weight: bold;
+}
