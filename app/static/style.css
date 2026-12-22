@@ -2152,3 +2152,111 @@ html[data-theme="dark"] .analysis-line {
         font-size: 22px;
     }
 }
+
+/* ========================================
+   GOOGLE AND APPLE AUTHENTICATION
+======================================== */
+
+.social-login {
+    width: 100%;
+    min-height: 48px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--surface);
+    color: var(--heading);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    transition: 0.2s ease;
+}
+
+.social-login:hover {
+    border-color: var(--primary);
+    background: var(--soft);
+    transform: translateY(-2px);
+}
+
+.google-login img {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+}
+
+.apple-login {
+    background: #000000;
+    border-color: #000000;
+    color: #ffffff;
+}
+
+.apple-login:hover {
+    background: #252525;
+    border-color: #252525;
+}
+
+.apple-symbol {
+    font-size: 23px;
+    line-height: 1;
+}
+
+.auth-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 22px 0;
+    color: var(--text);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+}
+
+/* Social login error messages */
+
+.auth-card .login-error {
+    margin-top: 12px;
+}
+
+/* Dark mode */
+
+html[data-theme="dark"] .social-login.google-login {
+    background: var(--surface);
+    color: var(--heading);
+    border-color: var(--border);
+}
+
+html[data-theme="dark"] .social-login.google-login:hover {
+    background: var(--soft);
+}
+
+html[data-theme="dark"] .auth-divider::before,
+html[data-theme="dark"] .auth-divider::after {
+    background: var(--border);
+}
+
+/* Mobile adjustments */
+
+@media (max-width: 500px) {
+    .social-login {
+        min-height: 46px;
+        font-size: 12px;
+    }
+
+    .auth-divider {
+        font-size: 9px;
+    }
+}
+
