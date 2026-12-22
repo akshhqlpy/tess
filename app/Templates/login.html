@@ -1,48 +1,84 @@
 
-{% extends "base.html" %}
-{% block title %}Login | Ticket.AI{% endblock %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In | Ticket Triage</title>
 
-{% block content %}
-<section class="auth-section">
-    <div class="auth-intro">
-        <span class="section-tag">WELCOME TO TICKET.AI</span>
-        <h1>Smarter support<br>starts <span>here.</span></h1>
-        <p>Sign in to access your intelligent ticket management workspace.</p>
-        <div class="auth-benefits">
-            <p>✓ AI-powered ticket analysis</p>
-            <p>✓ Smart ticket organisation</p>
-            <p>✓ Simplified support workflows</p>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='auth.css') }}">
+</head>
+
+<body>
+
+<div class="login-container">
+
+    <div class="login-card">
+
+        <div class="logo">
+            <h1>TICKET<span>TRIAGE</span></h1>
+            <p>Smart support. Faster solutions.</p>
         </div>
-    </div>
 
-    <div class="auth-card">
-        <div class="auth-logo">T</div>
-        <h2>Welcome back!</h2>
-        <p class="auth-subtitle">Enter your details to sign in.</p>
+        <h2>Welcome back</h2>
+        <p class="subtitle">Sign in to continue</p>
 
-        {% if error %}
-            <div class="login-error">{{ error }}</div>
-        {% endif %}
+        <!-- Google Login -->
+        <a href="{{ url_for('auth.google_login') }}"
+           class="social-btn google-btn">
 
-        <form method="POST" action="/login" class="auth-form">
-            <label for="email">Email address</label>
-            <input type="email" id="email" name="email"
-                   placeholder="you@example.com" required>
+            <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
+                 alt="Google">
 
-            <label for="password">Password</label>
-            <div class="password-wrapper">
-                <input type="password" id="password" name="password"
-                       placeholder="Enter your password" required>
-                <button type="button" class="show-password"
-                        onclick="togglePassword()">Show</button>
-            </div>
+            Continue with Google
+        </a>
 
-            <button type="submit" class="login-submit">Sign In →</button>
+        <!-- Apple Login -->
+        <a href="{{ url_for('auth.apple_login') }}"
+           class="social-btn apple-btn">
+
+            <span class="apple-icon"></span>
+
+            Continue with Apple
+        </a>
+
+        <div class="separator">
+            <span>OR</span>
+        </div>
+
+        <!-- Email Login -->
+        <form action="{{ url_for('auth.email_login') }}"
+              method="POST">
+
+            <label>Email address</label>
+
+            <input type="email"
+                   name="email"
+                   placeholder="Enter your email"
+                   required>
+
+            <label>Password</label>
+
+            <input type="password"
+                   name="password"
+                   placeholder="Enter your password"
+                   required>
+
+            <button type="submit" class="login-btn">
+                Sign In
+            </button>
+
         </form>
 
         <p class="signup-text">
-            New to Ticket.AI? <a href="/signup">Create an account</a>
+            New here?
+            <a href="/signup">Create an account</a>
         </p>
+
     </div>
-</section>
-{% endblock %}
+
+</div>
+
+</body>
+</html>
