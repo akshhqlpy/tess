@@ -1,48 +1,73 @@
 
+
 {% extends "base.html" %}
 {% block title %}Login | Ticket.AI{% endblock %}
 
 {% block content %}
-<section class="auth-section">
-    <div class="auth-intro">
-        <span class="section-tag">WELCOME TO TICKET.AI</span>
-        <h1>Smarter support<br>starts <span>here.</span></h1>
-        <p>Sign in to access your intelligent ticket management workspace.</p>
-        <div class="auth-benefits">
-            <p>✓ AI-powered ticket analysis</p>
-            <p>✓ Smart ticket organisation</p>
-            <p>✓ Simplified support workflows</p>
+
+\<section class="auth-section">     \<div class="auth-intro">         \<span class="section-tag">WELCOME TO TICKET.AI\</span>         \<h1>Smarter support\<br>starts \<span>here.\</span>\</h1>         \<p>Sign in to access your intelligent ticket management workspace.\</p>
+
+```
+    <div class="auth-benefits">
+        <p>✓ AI-powered ticket analysis</p>
+        <p>✓ Smart ticket organisation</p>
+        <p>✓ Simplified support workflows</p>
+    </div>
+</div>
+
+<div class="auth-card">
+    <div class="auth-logo">T</div>
+    <h2>Welcome back!</h2>
+    <p class="auth-subtitle">Enter your details to sign in.</p>
+
+    {% if error %}
+        <div class="login-error">{{ error }}</div>
+    {% endif %}
+
+    <!-- Google Login -->
+    <a href="{{ url_for('auth.google_login') }}"
+       class="social-login google-login">
+        <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
+             alt="Google logo">
+        Continue with Google
+    </a>
+
+    <!-- Apple Login -->
+    <a href="{{ url_for('auth.apple_login') }}"
+       class="social-login apple-login">
+        <span class="apple-symbol">●</span>
+        Continue with Apple
+    </a>
+
+    <div class="auth-divider">
+        <span>OR SIGN IN WITH EMAIL</span>
+    </div>
+
+    <!-- Existing Email and Password Login -->
+    <form method="POST" action="/login" class="auth-form">
+        <label for="email">Email address</label>
+        <input type="email" id="email" name="email"
+               placeholder="you@example.com" required>
+
+        <label for="password">Password</label>
+        <div class="password-wrapper">
+            <input type="password" id="password" name="password"
+                   placeholder="Enter your password" required>
+            <button type="button" class="show-password"
+                    onclick="togglePassword()">Show</button>
         </div>
-    </div>
 
-    <div class="auth-card">
-        <div class="auth-logo">T</div>
-        <h2>Welcome back!</h2>
-        <p class="auth-subtitle">Enter your details to sign in.</p>
+        <button type="submit" class="login-submit">
+            Sign In →
+        </button>
+    </form>
 
-        {% if error %}
-            <div class="login-error">{{ error }}</div>
-        {% endif %}
+    <p class="signup-text">
+        New to Ticket.AI?
+        <a href="/signup">Create an account</a>
+    </p>
+</div>
+```
 
-        <form method="POST" action="/login" class="auth-form">
-            <label for="email">Email address</label>
-            <input type="email" id="email" name="email"
-                   placeholder="you@example.com" required>
-
-            <label for="password">Password</label>
-            <div class="password-wrapper">
-                <input type="password" id="password" name="password"
-                       placeholder="Enter your password" required>
-                <button type="button" class="show-password"
-                        onclick="togglePassword()">Show</button>
-            </div>
-
-            <button type="submit" class="login-submit">Sign In →</button>
-        </form>
-
-        <p class="signup-text">
-            New to Ticket.AI? <a href="/signup">Create an account</a>
-        </p>
-    </div>
-</section>
+\</section>
 {% endblock %}
